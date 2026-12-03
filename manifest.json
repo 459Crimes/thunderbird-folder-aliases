@@ -1,0 +1,30 @@
+{
+  "manifest_version": 2,
+  "name": "Folder Aliases for Thunderbird",
+  "description": "Show local alias labels and account colors in Thunderbird’s Unread Folders view.",
+  "version": "0.6.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "folder-aliases@459.network",
+      "strict_min_version": "140.0"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage"],
+  "experiment_apis": {
+    "folderAliases": {
+      "schema": "api/folderAliases/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["folderAliases"]],
+        "script": "api/folderAliases/implementation.js"
+      }
+    }
+  }
+}

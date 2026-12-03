@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folder Aliases</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Folder Aliases</h1>
+        <p class="intro">Choose an account to edit its folders and label color. Aliases change display labels in Unread Folders and leave server folder names unchanged.</p>
+      </div>
+      <label class="account-picker" for="account">Account
+        <select id="account"></select>
+      </label>
+    </header>
+
+    <section class="account-color-settings" aria-labelledby="color-heading">
+      <h2 id="color-heading">Account label color</h2>
+      <label class="color-enabled"><input id="account-color-enabled" type="checkbox"> Enable color for this account</label>
+      <label for="account-color">Color <input id="account-color" type="color" value="#e05a33"></label>
+      <label for="account-color-target">Apply color to
+        <select id="account-color-target">
+          <option value="original-prefix">Original folder name</option>
+          <option value="alias">Entire alias</option>
+          <option value="imap-folder">IMAP folder name within path</option>
+        </select>
+      </label>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <div class="bulk-actions">
+      <label for="bulk-action">Selected folders</label>
+      <select id="bulk-action">
+        <option value="">Choose an action…</option>
+        <option value="imap">Use full IMAP folder path</option>
+        <option value="reverse">Reverse full IMAP folder path</option>
+        <option value="clear">Clear selected aliases</option>
+      </select>
+      <button id="apply-action" type="button" disabled>Apply</button>
+      <span id="selection-count" aria-live="polite">0 selected</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="select-column"><input id="select-all" type="checkbox" aria-label="Select all folders for this account"></th>
+            <th scope="col">Folder</th>
+            <th scope="col">Original name</th>
+            <th scope="col">Alias</th>
+            <th scope="col">Use alias</th>
+          </tr>
+        </thead>
+        <tbody id="folder-list"></tbody>
+      </table>
+      <p id="empty" hidden>No folders found for this account.</p>
+    </div>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

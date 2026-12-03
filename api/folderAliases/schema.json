@@ -1,0 +1,66 @@
+[
+  {
+    "namespace": "folderAliases",
+    "functions": [
+      {
+        "name": "listFolders",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setAliases",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "aliases",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "originalNames",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountColors",
+            "type": "object",
+            "optional": true,
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "color": { "type": "string" },
+                "target": { "type": "string" }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "onAliasChange",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "uri",
+            "type": "string"
+          },
+          {
+            "name": "action",
+            "type": "string"
+          },
+          {
+            "name": "alias",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+]
