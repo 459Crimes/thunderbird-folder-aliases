@@ -31,7 +31,7 @@ This extension uses Thunderbird’s Experiment API to change folder-row display 
 3. To name several folders, select their rows (or use the header checkbox), choose **Use full IMAP folder path**, **Reverse full IMAP folder path**, or **Clear selected aliases**, then click **Apply**.
 4. To color labels for that account, enable **Account label color**, choose a color, and select the part of the label to color.
 
-For example, a path shown as `delphia_email / info@` becomes `delphia_email.info@` with the full-path action, or `info@.delphia_email` with the reverse action.
+For example, a path shown as `example_com / info@` becomes `example_com.info@` with the full-path action, or `info@.example_com` with the reverse action.
 
 ## Documentation
 
