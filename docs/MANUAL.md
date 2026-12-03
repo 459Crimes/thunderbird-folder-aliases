@@ -27,8 +27,8 @@ Use the checkbox at the start of a row to select it. The checkbox in the table h
 
 Choose an action above the table and click **Apply**:
 
-- **Use full IMAP folder path** joins every level from the account’s folder tree with dots. For example, `delphia_email / info@` becomes `delphia_email.info@`.
-- **Reverse full IMAP folder path** reverses those levels. The same example becomes `info@.delphia_email`.
+- **Use full IMAP folder path** joins every level from the account’s folder tree with dots. For example, `example_com / info@` becomes `example_com.info@`.
+- **Reverse full IMAP folder path** reverses those levels. The same example becomes `info@.example_com`.
 - **Clear selected aliases** removes aliases for selected folders.
 
 These actions affect only selected folders. The full-path actions also turn alias use on for those folders.
@@ -52,7 +52,7 @@ The **Account label color** section configures the selected account:
 1. Check **Enable color for this account**.
 2. Choose a color.
 3. Choose the part of the label that should use the color:
-   - **Original folder name** colors the leading folder-name text in the native display label, before its account suffix (for example, `INBOX` in `INBOX - data@459.network`).
+   - **Original folder name** colors the leading folder-name text in the native display label, before its account suffix (for example, `INBOX` in `INBOX - username@example.com`).
    - **Entire alias** colors the whole alias when the alias is displayed.
    - **IMAP folder name within path** colors the selected folder’s own name within a full-path alias, regardless of whether the path is forward or reversed.
 4. Choose another account to configure its color separately.
