@@ -1,6 +1,6 @@
 # Folder Aliases for Thunderbird
 
-Give Thunderbird’s **Unread Folders** list names that are easier to recognize. Folder Aliases lets you replace a row’s displayed name with a local alias while keeping the actual IMAP folder and its server-side name unchanged.
+Give Thunderbird’s **Unread Folders**, **Recent Folders**, and **Favorite Folders** lists names that are easier to recognize. Folder Aliases lets you replace a row’s displayed name with a local alias while keeping the actual IMAP folder and its server-side name unchanged.
 
 > **A display-only helper for Thunderbird’s folder pane.** Your aliases and account color preferences stay in the active Thunderbird profile.
 
@@ -10,7 +10,7 @@ Give Thunderbird’s **Unread Folders** list names that are easier to recognize.
 - Keep a saved alias while switching a folder between its alias and its original display name.
 - Select folders in the options page and apply their full IMAP path, its reversed path, or clear their aliases in one operation.
 - Set a color per account, then choose whether it colors the original folder-name prefix, the whole active alias, or the folder-name segment in the IMAP path.
-- Right-click a row in **Unread Folders** to edit it or apply a naming action.
+- Right-click a row in **Unread Folders**, **Recent Folders**, or **Favorite Folders** to edit it or apply a naming action.
 
 The extension changes only Thunderbird’s displayed row text. It does not rename, move, create, or delete server folders or messages.
 

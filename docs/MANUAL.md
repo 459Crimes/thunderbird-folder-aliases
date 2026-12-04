@@ -19,7 +19,7 @@ The add-on uses Thunderbird’s Experiment API to change labels in the folder pa
 4. Keep **Use alias** checked to display the alias. Uncheck it to show the original label while retaining the saved alias.
 5. Clear the alias field to remove the saved alias.
 
-A folder appears in **Unread Folders** whenever Thunderbird’s normal unread-folder rules include it.
+A folder appears in **Unread Folders**, **Recent Folders**, or **Favorite Folders** when Thunderbird’s normal rules include it in that section. The same alias setting follows the folder URI across all three sections.
 
 ## Apply a naming action to several folders
 
@@ -35,7 +35,7 @@ These actions affect only selected folders. The full-path actions also turn alia
 
 ## Use the folder context menu
 
-Right-click a folder row in Thunderbird’s **Unread Folders** section. The menu provides:
+Right-click a folder row in Thunderbird’s **Unread Folders**, **Recent Folders**, or **Favorite Folders** section. The menu provides:
 
 - **Set Alias…** or **Change Alias…** to enter a custom label.
 - **Use Original Name** or **Use Alias** to switch what is displayed while retaining the alias.
@@ -43,7 +43,7 @@ Right-click a folder row in Thunderbird’s **Unread Folders** section. The menu
 - **Reverse Full IMAP Folder Path as Alias**.
 - **Clear Alias**.
 
-The extension adds these actions only for rows in **Unread Folders**. The same folder may also appear in other folder-pane sections; those rows keep Thunderbird’s normal context menu and labels.
+The extension adds these actions only for rows in those three sections. The same folder may also appear in other folder-pane sections; those rows keep Thunderbird’s normal context menu and labels.
 
 ## Color labels by account
 
@@ -69,7 +69,7 @@ The alias map is keyed by Thunderbird folder URI. If a folder is deleted or recr
 
 ### The folder still shows its original name
 
-Check that **Use alias** is enabled for that row, or right-click the row and choose **Use Alias**. Confirm that the folder is currently included in Thunderbird’s **Unread Folders** list.
+Check that **Use alias** is enabled for that folder, or right-click its row and choose **Use Alias**. Confirm that Thunderbird currently includes the folder in one of the supported sections.
 
 ### The account or folder list is empty
 

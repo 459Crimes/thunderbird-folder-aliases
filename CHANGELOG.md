@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- Applied saved aliases, original-name switching, IMAP naming actions, and account label colors to Recent Folders and Favorite Folders, as well as Unread Folders.
+- Added alias editing and naming actions to the Recent and Favorite row context menus.
+
 ## 0.6.0
 
 - Added account-specific label colors and color targets for the original folder-name prefix, the active alias, or the folder-name segment in an IMAP path.

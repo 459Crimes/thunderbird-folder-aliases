@@ -61,7 +61,7 @@ this.folderAliases = class extends ExtensionCommon.ExtensionAPI {
     for (const row of tree?.querySelectorAll('li[is="folder-tree-row"]') ?? []) {
       const alias = this.visibleAlias(row.uri);
       const previous = rows.get(row);
-      if (row.modeName !== "unread" || !alias) {
+      if (!this.supportsAliasMode(row.modeName) || !alias) {
         if (previous) {
           this.restore(row, previous);
           rows.delete(row);
@@ -81,6 +81,10 @@ this.folderAliases = class extends ExtensionCommon.ExtensionAPI {
       row.fullName = alias;
       this.applyAccountColor(row, true, originalName);
     }
+  }
+
+  supportsAliasMode(modeName) {
+    return ["unread", "recent", "favorite"].includes(modeName);
   }
 
   applyAccountColor(row, aliasVisible, originalName = row.name) {
@@ -180,8 +184,13 @@ this.folderAliases = class extends ExtensionCommon.ExtensionAPI {
       if (event.target !== popup) {
         return;
       }
-      uri = targetRow?.modeName === "unread" ? targetRow.uri : undefined;
+      uri = this.supportsAliasMode(targetRow?.modeName) ? targetRow.uri : undefined;
       const originalName = state.rows.get(targetRow)?.name ?? targetRow?.name;
+      const folderView = {
+        unread: "Unread Folders",
+        recent: "Recent Folders",
+        favorite: "Favorite Folders",
+      }[targetRow?.modeName];
       targetRow = undefined;
       const hasAlias = Boolean(uri && this.aliases.has(uri));
       separator.hidden = edit.hidden = !uri;
@@ -194,6 +203,7 @@ this.folderAliases = class extends ExtensionCommon.ExtensionAPI {
       reverseImapName.setAttribute("label", "Reverse Full IMAP Folder Path as Alias");
       clearAlias.setAttribute("label", "Clear Alias");
       edit.folderLabel = originalName;
+      edit.folderView = folderView;
     }, { signal });
 
     toggle.addEventListener("command", event => {
@@ -213,7 +223,7 @@ this.folderAliases = class extends ExtensionCommon.ExtensionAPI {
       const accepted = Services.prompt.prompt(
         document.defaultView.browsingContext.topChromeWindow,
         "Folder Alias",
-        `Alias for ${edit.folderLabel} in Unread Folders:`,
+        `Alias for ${edit.folderLabel} in ${edit.folderView}:`,
         value,
         null,
         {}

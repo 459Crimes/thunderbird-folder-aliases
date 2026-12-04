@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "Folder Aliases for Thunderbird",
-  "description": "Show local alias labels and account colors in Thunderbird’s Unread Folders view.",
-  "version": "0.6.0",
+  "description": "Show local alias labels and account colors in Thunderbird’s Unread, Recent, and Favorite folder views.",
+  "version": "0.7.0",
   "browser_specific_settings": {
     "gecko": {
       "id": "folder-aliases@459.network",
